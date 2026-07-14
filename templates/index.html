@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Generator</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">QR<span>Generator</span></h1>
+      <p class="subtitle">Buat QR code instan — 13 jenis, download PNG/SVG/PDF</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="generator-panel">
+        <div class="type-selector">
+          <label class="type-label">Jenis QR</label>
+          <div class="type-grid" id="typeGrid">
+            <button class="type-btn active" data-type="website">Website</button>
+            <button class="type-btn" data-type="text">Text</button>
+            <button class="type-btn" data-type="wifi">WiFi</button>
+            <button class="type-btn" data-type="whatsapp">WhatsApp</button>
+            <button class="type-btn" data-type="email">Email</button>
+            <button class="type-btn" data-type="phone">Phone</button>
+            <button class="type-btn" data-type="sms">SMS</button>
+            <button class="type-btn" data-type="vcard">vCard</button>
+            <button class="type-btn" data-type="location">Location</button>
+            <button class="type-btn" data-type="event">Event</button>
+            <button class="type-btn" data-type="pdf">PDF</button>
+            <button class="type-btn" data-type="image">Image</button>
+            <button class="type-btn" data-type="video">Video</button>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <form id="qrForm" class="qr-form">
+            <div id="formFields" class="form-fields"></div>
+
+            <div class="form-section">
+              <h3 class="section-title">Kustomisasi</h3>
+              <div class="custom-row">
+                <div class="custom-group">
+                  <label>Warna QR</label>
+                  <input type="color" id="fgColor" value="#000000">
+                </div>
+                <div class="custom-group">
+                  <label>Warna Background</label>
+                  <input type="color" id="bgColor" value="#FFFFFF">
+                </div>
+                <div class="custom-group">
+                  <label>Ukuran (px)</label>
+                  <input type="number" id="qrSize" value="300" min="100" max="2000" step="50">
+                </div>
+                <div class="custom-group">
+                  <label>Error Correction</label>
+                  <select id="ecLevel">
+                    <option value="L">Low (7%)</option>
+                    <option value="M" selected>Medium (15%)</option>
+                    <option value="Q">Quartile (25%)</option>
+                    <option value="H">High (30%)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="custom-row">
+                <div class="custom-group logo-group">
+                  <label>Logo Tengah</label>
+                  <input type="file" id="logoInput" accept="image/png,image/jpeg">
+                  <div id="logoPreview" class="logo-preview"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-generate" id="btnGenerate">
+              Generate QR Code
+            </button>
+          </form>
+        </div>
+
+        <div class="result-panel" id="resultPanel" style="display:none">
+          <h3 class="section-title">Preview</h3>
+          <div class="qr-preview">
+            <img id="qrImage" alt="QR Code">
+          </div>
+          <div class="qr-actions">
+            <button class="action-btn" onclick="downloadQR('png')">
+              <span class="action-icon">&#128206;</span> PNG
+            </button>
+            <button class="action-btn" onclick="downloadQR('svg')">
+              <span class="action-icon">&#128196;</span> SVG
+            </button>
+            <button class="action-btn" onclick="downloadQR('pdf')">
+              <span class="action-icon">&#128196;</span> PDF
+            </button>
+            <button class="action-btn" onclick="copyLink()">
+              <span class="action-icon">&#128203;</span> Salin Link
+            </button>
+            <button class="action-btn" onclick="shareQR()">
+              <span class="action-icon">&#128228;</span> Bagikan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-header">
+          <h3 class="section-title">Riwayat</h3>
+          <input type="text" class="search-input" id="searchInput" placeholder="Cari riwayat..." oninput="loadHistory()">
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">Belum ada riwayat. Buat QR code pertama Anda!</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
